@@ -1,0 +1,50 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label class="field">
+    Satellite ID
+    <input type="text" formControlName="satelliteId" placeholder="SAT-001" [class.invalid]="hasError('satelliteId')" />
+    @if (hasError('satelliteId')) {
+      <small class="error-text">Satellite ID is required</small>
+    }
+  </label>
+
+  <label class="field">
+    Timestamp
+    <input type="datetime-local" formControlName="timestamp" [class.invalid]="hasError('timestamp')" />
+    @if (hasError('timestamp')) {
+      <small class="error-text">Timestamp is required</small>
+    }
+  </label>
+
+  <div class="row">
+    <label class="field">
+      Altitude (m)
+      <input type="number" formControlName="altitude" step="any" [class.invalid]="hasError('altitude')" />
+      @if (hasError('altitude')) {
+        <small class="error-text">Must be greater than 0</small>
+      }
+    </label>
+
+    <label class="field">
+      Velocity (m/s)
+      <input type="number" formControlName="velocity" step="any" [class.invalid]="hasError('velocity')" />
+      @if (hasError('velocity')) {
+        <small class="error-text">Must be greater than 0</small>
+      }
+    </label>
+  </div>
+
+  <label class="field">
+    Health Status
+    <select formControlName="healthStatus">
+      <option value="healthy">Healthy</option>
+      <option value="unhealthy">Unhealthy</option>
+      <option value="critical">Critical</option>
+    </select>
+  </label>
+
+  @if (serverError()) {
+    <p class="error-text">{{ serverError() }}</p>
+  }
+
+  <button type="submit" [disabled]="saving()">{{ saving() ? 'Saving...' : 'Add' }}</button>
+</form>

@@ -1,0 +1,26 @@
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th class="sortable" (click)="sortBy('satelliteId')">Satellite ID {{ arrow('satelliteId') }}</th>
+        <th class="sortable" (click)="sortBy('timestamp')">Timestamp {{ arrow('timestamp') }}</th>
+        <th class="sortable" (click)="sortBy('altitude')">Altitude (m) {{ arrow('altitude') }}</th>
+        <th class="sortable" (click)="sortBy('velocity')">Velocity (m/s) {{ arrow('velocity') }}</th>
+        <th>Health Status</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (telemetry of sorted(); track telemetry.id) {
+        <tr>
+          <td>{{ telemetry.satelliteId }}</td>
+          <td>{{ telemetry.timestamp | date: 'short' }}</td>
+          <td>{{ telemetry.altitude | number }}</td>
+          <td>{{ telemetry.velocity | number }}</td>
+          <td><span class="status {{ telemetry.healthStatus }}">{{ telemetry.healthStatus | titlecase }}</span></td>
+          <td><button class="danger" (click)="deleteTelemetry.emit(telemetry)">Delete</button></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

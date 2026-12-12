@@ -1,0 +1,18 @@
+<div class="filters">
+  <label class="field">
+    Satellite ID
+    <input #search type="text" placeholder="Search" [value]="satellite()" (input)="satellite.set(search.value)" />
+  </label>
+
+  <label class="field">
+    Health Status
+    <select #status (change)="setHealth(status.value)">
+      <option value="" [selected]="health() === ''">All</option>
+      <option value="healthy" [selected]="health() === 'healthy'">Healthy</option>
+      <option value="unhealthy" [selected]="health() === 'unhealthy'">Unhealthy</option>
+      <option value="critical" [selected]="health() === 'critical'">Critical</option>
+    </select>
+  </label>
+
+  <button type="button" class="secondary" (click)="clear()">Clear</button>
+</div>

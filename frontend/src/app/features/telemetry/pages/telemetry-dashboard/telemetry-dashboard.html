@@ -1,0 +1,31 @@
+<h1>Satellite Telemetry Dashboard</h1>
+
+<div class="layout">
+  <div class="card">
+    <h2>New Entry</h2>
+    <app-telemetry-form [saving]="saving()" [serverError]="saveError()" (save)="onSave($event)" />
+  </div>
+
+  <div class="card">
+    <div class="header">
+      <h2>Telemetry</h2>
+      <button class="secondary" (click)="store.load()">Refresh</button>
+    </div>
+
+    <app-telemetry-filters [(satellite)]="store.satelliteFilter" [(health)]="store.healthFilter" />
+
+    @if (store.error()) {
+      <p class="error-text">{{ store.error() }}</p>
+    }
+
+    @if (store.loading()) {
+      <div class="spinner"></div>
+    } @else if (store.filtered().length === 0) {
+      @if (!store.error()) {
+        <p class="empty">No telemetry found</p>
+      }
+    } @else {
+      <app-telemetry-list [listTelemetry]="store.filtered()" (deleteTelemetry)="onDelete($event)" />
+    }
+  </div>
+</div>

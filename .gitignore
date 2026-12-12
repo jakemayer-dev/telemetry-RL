@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.db
+.pytest_cache/
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+
+# Editors and OS
+.DS_Store
+.vscode/
