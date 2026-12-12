@@ -8,7 +8,7 @@ docker compose up --build
 
 ## Run without Docker
 
-Backend (Python 3.12+), at http://localhost:8000 with API docs at `/docs`:
+Backend at http://localhost:8000/docs:
 
 ```bash
 cd backend
@@ -17,7 +17,7 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Frontend (Node 22.22+), at http://localhost:4200:
+Frontend at http://localhost:4200:
 
 ```bash
 cd frontend
