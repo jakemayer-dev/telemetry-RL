@@ -1,6 +1,10 @@
-# Satellite Telemetry Dashboard
+## Run with Docker
 
-FastAPI + SQLite backend and Angular frontend for viewing, filtering, adding and deleting satellite telemetry.
+Runs the backend; start the frontend with npm as above.
+
+```bash
+docker compose up --build
+```
 
 ## Run without Docker
 
@@ -21,14 +25,6 @@ npm install
 npm start
 ```
 
-## Run with Docker
-
-Runs the backend; start the frontend with npm as above.
-
-```bash
-docker compose up --build
-```
-
 ## Tests
 
 ```bash
@@ -40,6 +36,7 @@ python -m pytest
 ## Decisions
 
 - Backend is split into routes (HTTP), a repository (SQL) and Pydantic models (validation).
+- Redirect to /docs from localhost:8000
 - SQLite file for storage, so data also survives restarts.
 - Entries get UUIDs; a satellite can have many entries.
 - Timestamps must include a timezone and are stored in UTC. Timestamps without a timezone are rejected.
