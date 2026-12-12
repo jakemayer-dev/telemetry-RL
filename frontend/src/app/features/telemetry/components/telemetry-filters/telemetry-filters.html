@@ -9,7 +9,7 @@
     <select #status (change)="setHealth(status.value)">
       <option value="" [selected]="health() === ''">All</option>
       <option value="healthy" [selected]="health() === 'healthy'">Healthy</option>
-      <option value="unhealthy" [selected]="health() === 'unhealthy'">Unhealthy</option>
+      <option value="degraded" [selected]="health() === 'degraded'">Degraded</option>
       <option value="critical" [selected]="health() === 'critical'">Critical</option>
     </select>
   </label>

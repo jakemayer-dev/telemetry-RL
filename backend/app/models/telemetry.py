@@ -12,7 +12,7 @@ def normalize_satellite_id(satellite_id: str) -> str:
 
 class HealthStatus(str, Enum):
     HEALTHY = "healthy"
-    UNHEALTHY = "unhealthy"
+    DEGRADED = "degraded"
     CRITICAL = "critical"
 
 

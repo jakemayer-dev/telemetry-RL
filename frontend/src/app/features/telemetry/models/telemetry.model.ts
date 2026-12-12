@@ -1,4 +1,4 @@
-export type HealthStatus = 'healthy' | 'unhealthy' | 'critical';
+export type HealthStatus = 'healthy' | 'degraded' | 'critical';
 
 export interface Telemetry {
     id: string;

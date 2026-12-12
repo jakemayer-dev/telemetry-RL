@@ -36,7 +36,7 @@ tbody tr:hover {
   color: var(--ok-text);
 }
 
-.unhealthy {
+.degraded {
   background: var(--warn-bg);
   color: var(--warn-text);
 }
