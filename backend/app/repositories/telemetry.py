@@ -96,18 +96,6 @@ class TelemetryRepository:
         with self._connect() as conn:
             return conn.execute(f"SELECT COUNT(*) FROM telemetry {where}", params).fetchone()[0]
 
-    def get_telemetry_data_by_satellite_id(self, satellite_id: str) -> list[dict]:
-        return self._fetch_all(
-            f"{SELECT} WHERE satellite_id = ? {NEWEST_FIRST}",
-            (normalize_satellite_id(satellite_id),),
-        )
-
-    def get_telemetry_data_by_health_status(self, health_status: HealthStatus) -> list[dict]:
-        return self._fetch_all(
-            f"{SELECT} WHERE health_status = ? {NEWEST_FIRST}",
-            (HealthStatus(health_status).value,),
-        )
-
     def get_telemetry_data_by_id(self, telemetry_id: UUID) -> dict | None:
         with self._connect() as conn:
             row = conn.execute(f"{SELECT} WHERE id = ?", (str(telemetry_id),)).fetchone()
@@ -120,16 +108,6 @@ class TelemetryRepository:
                 f"INSERT INTO telemetry (id, {', '.join(DATA_COLUMNS)}) VALUES (?, ?, ?, ?, ?, ?)",
                 (str(telemetry_id), *self._values(telemetry)),
             )
-        return self.get_telemetry_data_by_id(telemetry_id)
-
-    def update_telemetry_data(self, telemetry_id: UUID, telemetry: TelemetryCreate) -> dict | None:
-        with self._connect() as conn:
-            cursor = conn.execute(
-                f"UPDATE telemetry SET {', '.join(f'{c} = ?' for c in DATA_COLUMNS)} WHERE id = ?",
-                (*self._values(telemetry), str(telemetry_id)),
-            )
-            if cursor.rowcount == 0:
-                return None
         return self.get_telemetry_data_by_id(telemetry_id)
 
     def delete_telemetry_data(self, telemetry_id: UUID) -> bool:

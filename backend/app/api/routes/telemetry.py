@@ -36,19 +36,6 @@ def list_telemetry(
     return repo.get_telemetry_data(satellite_id, health_status, limit, offset)
 
 
-@router.get("/satellite/{satellite_id}", response_model=list[Telemetry])
-def list_telemetry_by_satellite(satellite_id: str, repo: TelemetryRepository = Depends(get_repo)):
-    return repo.get_telemetry_data_by_satellite_id(satellite_id)
-
-
-@router.get("/health/{health_status}", response_model=list[Telemetry])
-def list_telemetry_by_health_status(
-    health_status: HealthStatus,
-    repo: TelemetryRepository = Depends(get_repo),
-):
-    return repo.get_telemetry_data_by_health_status(health_status)
-
-
 @router.get("/{telemetry_id}", response_model=Telemetry, responses=NOT_FOUND)
 def get_telemetry(telemetry_id: UUID, repo: TelemetryRepository = Depends(get_repo)):
     record = repo.get_telemetry_data_by_id(telemetry_id)
@@ -60,18 +47,6 @@ def get_telemetry(telemetry_id: UUID, repo: TelemetryRepository = Depends(get_re
 @router.post("", response_model=Telemetry, status_code=status.HTTP_201_CREATED)
 def create_telemetry(body: TelemetryCreate, repo: TelemetryRepository = Depends(get_repo)):
     return repo.insert_telemetry_data(body)
-
-
-@router.put("/{telemetry_id}", response_model=Telemetry, responses=NOT_FOUND)
-def update_telemetry(
-    telemetry_id: UUID,
-    body: TelemetryCreate,
-    repo: TelemetryRepository = Depends(get_repo),
-):
-    record = repo.update_telemetry_data(telemetry_id, body)
-    if record is None:
-        raise _not_found(telemetry_id)
-    return record
 
 
 @router.delete("/{telemetry_id}", status_code=status.HTTP_204_NO_CONTENT, responses=NOT_FOUND)
