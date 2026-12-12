@@ -53,3 +53,5 @@ python -m pytest
 - Frontend state lives in a signal-based store; filtering and sorting happen in the browser.
 - Health status is `healthy`, `degraded` or `critical`.
 - Altitude is in meters, velocity in m/s.
+
+**Note: Partially generated with Claude Opus 5.5
