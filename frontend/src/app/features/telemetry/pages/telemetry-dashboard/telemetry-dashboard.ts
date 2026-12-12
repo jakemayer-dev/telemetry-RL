@@ -41,8 +41,6 @@ export class TelemetryDashboard {
   }
 
   onDelete(telemetry: Telemetry) {
-    if (confirm('Delete this entry?')) {
-      this.store.delete(telemetry.id);
-    }
+    this.store.delete(telemetry.id);
   }
 }

@@ -1,10 +1,15 @@
 ## Run with Docker
 
-Runs the backend; start the frontend with npm as above.
+Runs the backend at http://localhost:8000/docs; start the frontend with npm as below.
 
 ```bash
-docker compose up --build
+docker compose up -d --build
+docker compose exec backend python -m app.seed   # optional: add sample data
 ```
+
+Stop it with `docker compose down`. View logs with `docker compose logs -f backend`.
+
+The Docker backend keeps its data in a Docker volume, separate from `backend/telemetry.db` used when running without Docker.
 
 ## Run without Docker
 
@@ -14,6 +19,7 @@ Backend at http://localhost:8000/docs:
 cd backend
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+python -m app.seed   # optional: add sample data
 uvicorn app.main:app --reload
 ```
 
@@ -36,6 +42,7 @@ python -m pytest
 ## Decisions
 
 - Backend is split into routes (HTTP), a repository (SQL) and Pydantic models (validation).
+- Seed script for ease of testing/review.
 - Satellite IDs are stored all uppercase and whitespace stripped for normalization.
 - Numeric values are also whitespace stripped and leading 0 stripped.
 - Timestamps must include a timezone and are stored in UTC. Timestamps without a timezone are rejected.
